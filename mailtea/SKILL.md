@@ -227,7 +227,7 @@ Node SDK (`npm i mailtea-sdk`):
 
 ```ts
 import { Mailtea } from "mailtea-sdk";
-const mailtea = new Mailtea(process.env.MAILTEA_API_KEY);
+const mailtea = new Mailtea("YOUR_API_KEY");
 const { id } = await mailtea.emails.send({
   from: "you@yourdomain.com",
   to: "user@example.com",
@@ -241,7 +241,7 @@ Python SDK (`pip install mailtea`):
 
 ```python
 from mailtea import Mailtea
-mailtea = Mailtea()  # reads MAILTEA_API_KEY
+mailtea = Mailtea("YOUR_API_KEY")
 sent = mailtea.emails.send({"from": "you@yourdomain.com", "to": "user@example.com",
                             "subject": "Hello", "html": "<p>Hi from Mailtea</p>"})
 mailtea.emails.get(sent["id"])  # ["status"]
