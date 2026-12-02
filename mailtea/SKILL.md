@@ -165,13 +165,23 @@ be in the post's publication. The segment picks the recipients when the post is
 sent, and a send to a segment that cannot be resolved or matches nobody is
 refused, never widened to the whole list. `segment.delete` refuses a segment
 that a draft, scheduled or sending post targets (`segment_in_use`, naming the
-posts): point each at another segment or clear it with `issue.update_draft`
-first (unschedule a scheduled post before editing it). `segment.create` takes
+posts when the key can read posts, else only how many): point each at another
+segment or clear it with `issue.update_draft` first (unschedule a scheduled
+post before editing it). `segment.create` takes
 `inactive_days` (1 to 3650): contacts with no open or click in that many days,
 counting contacts who never engaged. It finds the SILENT cohort for a sunset or
 re-engagement send, not engaged readers. Engagement tracking is not
 backfilled, so contacts with no recorded engagement count as inactive,
 including some who opened or clicked before tracking began.
+
+**A public topic on a post also decides who it goes to.** So `topic.delete`
+refuses a public topic that a draft, scheduled or sending post carries, and
+`topic.update` refuses to change such a topic's `visibility` or
+`default_subscription` (`topic_in_use`, naming the posts). Nothing changes. No
+tool sets a post's topics: tell the user to remove the topic from those posts in
+Mailtea Studio, or wait until they are sent. Do not retry blind. Renaming a
+topic, editing its description and making a private topic public always work,
+and a private topic is never refused.
 
 **To build or change the body, use `issue.apply_ops`, not `issue.update_draft`.**
 `update_draft` replaces the whole document; `apply_ops` edits it surgically —
