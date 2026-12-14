@@ -40,15 +40,6 @@ server is `https://api.mailtea.app/mcp`.
 | Grok Build | `/marketplace` and choose Mailtea, or reconnect from `grok mcp` |
 | ChatGPT | Settings, Apps & Connectors, Mailtea, Reconnect |
 
-For a local stdio connection, get a personal access token (prefix `mt_pat_`, or `mt_test_` for a test key) from Mailtea Studio
-(**Settings → API keys**) or `POST /v1/api-keys`. Then connect Claude Code:
-
-```bash
-claude mcp add mailtea -e MAILTEA_API_TOKEN=mt_pat_xxx -- npx -y mailtea-mcp
-```
-
-Self-hosting or local dev? add `-e MAILTEA_API_BASE_URL=http://localhost:7787`.
-
 ## Guide a first-time user
 
 For “help me get started” or “help me send my first email”, explain the next
